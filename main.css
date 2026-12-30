@@ -1,0 +1,127 @@
+/* Shared typography and layout for the profile and bibliography. */
+:root {
+  --paper: #fdfcf9;
+  --ink: #142e3c;
+  --text: #253c47;
+  --muted: #50646d;
+  --rust: #98401d;
+  --rule: #cbd2d1;
+  --book: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 22px }
+body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.65 var(--sans) }
+header, main, footer { width: min(86%, 1096px); margin-inline: auto }
+h1, h2, h3, p, figure, dl, dd { margin: 0 }
+h1, h2, h3 { color: var(--ink); font-family: var(--book); font-weight: normal; line-height: 1.16 }
+h1 { font-size: clamp(55px,5.4vw,76px); letter-spacing: -.052em }
+h2 { font-size: 35px; letter-spacing: -.033em }
+h3 { font-size: 24px; letter-spacing: -.018em }
+a { color: var(--rust); text-decoration-thickness: 1px; text-underline-offset: .24em }
+a:hover { color: #713016; text-decoration: underline }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px }
+header, footer, nav, .identity, .contact { display: flex; align-items: center; flex-wrap: wrap }
+header, footer { justify-content: space-between; gap: 18px; font-size: 15px }
+header { padding: 23px 0; border-bottom: 1px solid var(--rule) }
+.identity { gap: 12px; color: var(--ink); text-decoration: none; font: 21px var(--book); letter-spacing: -.025em }
+.identity svg { display: block; width: 30px; height: 35px }
+nav { gap: 32px }
+nav a { color: var(--ink); text-decoration: none; font-weight: 500 }
+nav a[aria-current] { color: var(--rust); text-decoration: underline }
+.cv { display: inline-flex; align-items: center; gap: 6px }
+.cv svg { width: 15px; height: 16px }
+.profile { display: grid; grid-template-columns: 1.16fr 1fr; gap: 4%; align-items: center; padding: 53px 0 56px }
+.bio { display: grid; align-items: center; grid-template-columns: 24% 1fr; gap: 5%; margin-bottom: 26px }
+.portrait { display: block; width: 100%; height: auto; border: 1px solid #e3e4df }
+.bio h1 { font-size: clamp(40px,4.25vw,60px) }
+.position { margin: 12px 0 0; font-size: 18px; line-height: 1.48; color: var(--muted) }
+.position strong { font-weight: 600; color: var(--ink) }
+.lead { font: 23px/1.48 var(--book); letter-spacing: -.012em; max-width: 45ch }
+.contact { gap: 10px 24px; margin-top: 23px; font-size: 16px }
+.contact a { white-space: nowrap }
+figure img { display: block; width: 100%; height: auto }
+.row { display: grid; grid-template-columns: 25% 1fr; gap: 4%; padding: 40px 0 46px; border-top: 1px solid var(--rule) }
+#research { border-top-color: #7a8d94 }
+.row h2 { margin-top: -3px }
+.prose { max-width: 73ch }
+.prose p + p { margin-top: 16px }
+.prose a { display: inline-block; margin-top: 18px; font-size: 16px }
+.record { display: grid; grid-template-columns: 1fr max-content; gap: 2px 20px }
+.record + .record { margin-top: 18px }
+.record dt { color: var(--ink); font-weight: 600 }
+.record .date { font: 16px/1.65 var(--book); font-variant-numeric: tabular-nums; color: var(--muted) }
+.record .detail { grid-column: 1 / -1; font-size: 16px; color: var(--muted) }
+footer { padding: 24px 0 42px; color: var(--muted); border-top: 1px solid var(--rule) }
+footer a { color: inherit }
+.bibliography { padding: 58px 0 }
+.bibliography h1 { font-size: clamp(45px,5vw,65px) }
+.bibliography .sub { margin: 14px 0 40px; color: var(--muted); font-size: 16px }
+.year { display: grid; grid-template-columns: 16% 1fr; gap: 0 4%; padding: 30px 0 34px; border-top: 1px solid var(--rule) }
+.year h2 { font-size: 29px }
+.paper + .paper { margin-top: 30px }
+.paper { max-width: 79ch; break-inside: avoid }
+.paper h3 a { color: var(--ink); text-decoration: none }
+.paper h3 a:hover { text-decoration: underline }
+.paper h3 { line-height: 1.32; margin-bottom: 9px }
+.paper p { font-size: 16px; line-height: 1.5; color: var(--muted) }
+.paper b { color: var(--ink); font-weight: 600 }
+.paper .doi { font-size: 14px }
+@media (max-width: 990px) {
+  header, main, footer { width: 89% }
+  nav { gap: 22px }
+  .profile { grid-template-columns: 1.08fr 1fr; gap: 2%; padding: 48px 0 }
+  h1 { font-size: clamp(44px,5.65vw,56px) }
+  .lead { font-size: 21px }
+  .bio h1 { font-size: 3.85vw }
+  .position { font-size: 15px; margin: 8px 0 0 }
+  .contact { font-size: 15px; gap: 8px 17px }
+  h2 { font-size: 31px }
+}
+@media (max-width: 750px) {
+  header, main, footer { width: min(89%,560px) }
+  header { padding: 16px 0 13px; gap: 15px }
+  .identity { font-size: 19px; gap: 9px }
+  .identity svg { height: 29px; width: 25px }
+  nav { width: 100%; justify-content: space-between; font-size: 14px; gap: 7px }
+  .profile, .row, .year { display: block }
+  .profile { padding: 34px 0 27px }
+  h1 { font-size: clamp(40px,11.8vw,59px) }
+  .lead { font-size: 20px; line-height: 1.46 }
+  .bio { grid-template-columns: 26% 1fr; margin-bottom: 20px }
+  .bio h1 { font-size: min(8.2vw,46px) }
+  .position { margin: 8px 0 0; font-size: clamp(14px,3.5vw,17px) }
+  .contact { margin-top: 17px }
+  figure { margin: 20px auto 0; max-width: 380px }
+  .row { padding: 28px 0 32px }
+  .row h2, .year h2 { margin: 0 0 14px }
+  .record { column-gap: 10px }
+  .record dt, .record .detail { font-size: 16px }
+  .record .date { font-size: 15px }
+  .bibliography { padding: 34px 0 }
+  .bibliography .sub { margin-bottom: 28px }
+  .year { padding: 23px 0 30px }
+  .year h2 { font-size: 23px; color: var(--rust) }
+  .paper h3 { font-size: 21px }
+  .paper p { font-size: 15px }
+  footer { gap: 10px 17px; font-size: 14px }
+}
+@media (max-width: 365px) {
+  nav { font-size: 13px }
+  .cv svg { display: none }
+  .record { display: block }
+}
+@media print {
+  body { background: white; font-size: 10.5pt }
+  header, footer, .contact, .prose a { display: none }
+  main { width: 100% }
+  .row, .year, .profile { padding: 14pt 0; break-inside: avoid }
+  .profile { display: grid; grid-template-columns: 60% 38% }
+  .profile figure { margin: 0 }
+  h1, .bibliography h1 { font-size: 28pt }
+  h2, .year h2, .lead { font-size: 14pt }
+  .bibliography { padding: 0 }
+  .paper h3 { font-size: 12pt }
+  .paper p, .paper .doi { font-size: 10pt }
+  .paper + .paper { margin-top: 13pt }
+}
